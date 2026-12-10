@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#17689e">
+  <title>NexTalk — Your community. Your conversations.</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/socket.io/socket.io.js" defer></script>
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <section id="landing" class="landing">
+    <header class="landing-nav">
+      <a class="brand" href="/" aria-label="NexTalk home"><span class="brand-mark">N</span><span>Nex<span>Talk</span></span></a>
+      <nav><a href="#about">About</a><a href="#desktop">Desktop client</a><button class="button button-gloss" data-action="login">Log in</button><button class="button button-blue" data-action="register">Join NexTalk</button></nav>
+    </header>
+    <main>
+      <section class="hero" id="about">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="online-dot"></span> YOUR PEOPLE ARE HERE</div>
+          <h1>Your community.<br><span>Your conversations.</span></h1>
+          <p>NexTalk brings your friends together in one cozy corner of the internet. Drop into a chat, start a conversation, and stay a little longer.</p>
+          <div class="hero-actions"><button class="button button-blue button-large" data-action="register">Create your account <span>›</span></button><button class="button button-gloss button-large" data-action="login">I already have an account</button></div>
+          <div class="hero-note"><span class="shield">✓</span> Free to use · Made for your community</div>
+        </div>
+        <div class="preview-wrap" aria-label="NexTalk desktop interface preview">
+          <div class="preview-window">
+            <div class="window-title"><span class="mini-mark">N</span> NexTalk <div class="window-controls"><i></i><i></i><i></i></div></div>
+            <div class="preview-app">
+              <div class="preview-rail"><b class="rail-logo">N</b><i class="rail-active">✉</i><i>♟</i><i>+</i></div>
+              <div class="preview-channels"><strong>Campfire Club</strong><small>TEXT ROOMS</small><span># general</span><span># pictures</span><small>VOICE ROOMS</small><span>◖ Lounge</span><div class="preview-user"><b>JD</b><span>JamieD<small>Online</small></span></div></div>
+              <div class="preview-chat"><div class="preview-chat-title"># general <small>Welcome to the conversation.</small></div><div class="preview-lines"><div><b class="avatar coral">M</b><span><strong>mira</strong><small>Today at 4:18 PM</small><p>Anyone around for a game later?</p></span></div><div><b class="avatar blue">J</b><span><strong>JamieD</strong><small>Today at 4:20 PM</small><p>I'm in! I'll be in the lounge 🎧</p></span></div><div><b class="avatar gold">R</b><span><strong>rowan</strong><small>Today at 4:22 PM</small><p>Count me in too.</p></span></div></div><div class="preview-input">Message #general <b>➤</b></div></div>
+              <div class="preview-members"><small>ONLINE — 3</small><span><i class="status-online"></i> mira</span><span><i class="status-online"></i> JamieD</span><span><i class="status-away"></i> rowan</span><small>OFFLINE — 1</small><span><i class="status-offline"></i> finch</span></div>
+            </div>
+          </div>
+          <div class="preview-caption"><span>✦</span> A little place to call yours.</div>
+        </div>
+      </section>
+      <section class="desktop-callout" id="desktop">
+        <div class="download-icon">▣</div><div><h2>At home on your desktop</h2><p>A familiar little client for your Windows desktop. The desktop app is coming soon.</p></div><button class="button button-gloss" disabled title="Coming soon">Coming soon</button>
+      </section>
+    </main>
+    <footer>© 2014–2026 NexTalk · A place for your people</footer>
+  </section>
+
+  <main id="client" class="client hidden">
+    <header class="client-top"><a class="brand client-brand" href="/"><span class="brand-mark">N</span><span>Nex<span>Talk</span></span></a><div class="top-caption">Your little corner of the internet</div><button class="top-action" data-action="invite-friend">♟ <span>Add a friend</span></button><button class="window-button" data-action="logout" title="Sign out">↪</button></header>
+    <div class="workspace">
+      <aside class="rail">
+        <button class="rail-button selected" data-action="show-friends" title="Friends">♟</button>
+        <div class="rail-divider"></div>
+        <div id="community-icons"></div>
+        <button class="rail-button add-community" data-action="community-menu" title="Add a community">+</button>
+        <div class="rail-spacer"></div>
+        <button class="rail-button" data-action="profile" title="Your profile">⚙</button>
+      </aside>
+      <aside class="nav-panel">
+        <div id="friends-nav">
+          <div class="panel-heading">FRIENDS <button data-action="invite-friend" title="Add friend">＋</button></div>
+          <button class="nav-row active" data-action="show-friends"><span class="nav-icon">♟</span> All friends <span class="nav-count" id="friend-count">0</span></button>
+          <div class="section-title">DIRECT MESSAGES <button data-action="new-message" title="New message">＋</button></div>
+          <div id="conversation-list"></div>
+        </div>
+        <div id="community-nav" class="hidden">
+          <div class="community-heading"><span id="active-community-icon" class="community-large">N</span><span id="active-community-name">Community</span><button data-action="community-menu">⌄</button></div>
+          <div class="section-title">TEXT CHANNELS <button data-action="add-channel" title="Add channel">＋</button></div>
+          <div id="text-channels"></div>
+          <div class="section-title">VOICE CHANNELS <button data-action="add-channel" data-type="voice" title="Add voice channel">＋</button></div>
+          <div id="voice-channels"></div>
+          <div class="nav-members" id="community-member-list"></div>
+        </div>
+        <div class="account-strip">
+          <button class="account-avatar" data-action="profile"><img id="self-avatar" alt=""><span id="self-initial">?</span><i class="status-online" id="self-status-dot"></i></button>
+          <button class="account-name" data-action="profile"><b id="self-name">Guest</b><small id="self-status">Online</small></button>
+          <button class="account-control" data-action="mic" title="Mute microphone">🎙</button><button class="account-control" data-action="deafen" title="Deafen">🎧</button>
+        </div>
+      </aside>
+      <section class="chat-panel">
+        <div class="chat-toolbar"><div class="chat-title"><span id="chat-title-icon">♟</span><strong id="chat-title">Friends</strong><small id="chat-subtitle">Keep in touch with your people.</small></div><div class="toolbar-actions"><button data-action="channel-permissions" class="hidden" title="Channel permissions">☷</button><button data-action="show-members" title="Members">♟</button><button data-action="profile" title="Settings">⚙</button></div></div>
+        <div id="chat-content" class="chat-content">
+          <div id="friends-view">
+            <div class="friend-tabs"><button class="tab active" data-tab="online">Online</button><button class="tab" data-tab="all">All friends</button><button class="tab" data-tab="pending">Pending</button><button class="tab add-friend-tab" data-action="invite-friend">Add friend</button></div>
+            <div class="friend-content" id="friends-content"></div>
+          </div>
+          <div id="message-view" class="hidden">
+            <div id="message-list" class="message-list"></div>
+            <div id="typing-indicator" class="typing-indicator"></div>
+            <form id="message-form" class="composer"><button type="button" class="attach-button" data-action="attach-image" title="Attach image">＋</button><input id="message-input" autocomplete="off" maxlength="1800" placeholder="Write a message…"><button type="submit" class="send-button">Send <span>➤</span></button><input type="file" id="image-input" accept="image/png,image/jpeg,image/gif,image/webp" hidden></form>
+          </div>
+          <div id="welcome-view" class="welcome-view hidden"><div class="welcome-emblem">N</div><h2>Welcome to NexTalk</h2><p>Select a conversation or a channel and say hello.</p><div id="voice-participants" class="voice-participants"></div><button class="button button-blue" data-action="invite-friend">Find your friends</button></div>
+        </div>
+      </section>
+      <aside class="members-panel" id="members-panel"><div id="members-heading">ONLINE — 0</div><div id="members-online"></div><div class="members-heading offline-heading" id="offline-heading">OFFLINE — 0</div><div id="members-offline"></div></aside>
+    </div>
+  </main>
+  <div id="modal-root"></div>
+  <div id="toast" role="status"></div>
+</body>
+</html>
